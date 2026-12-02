@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
+<script>try{history.scrollRestoration='manual'}catch(e){}document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
 <style>
 /* VOICE   a founder talking to a founder: crisp, calm, proof over promises
    IDEA    ice: misted glass wiped clear, a dark polar night that melts into bone-white daylight as you scroll
@@ -777,7 +777,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(es=>{heroOn=es[0].
 const tickClock=()=>{try{$('clock').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dhaka'}).format(new Date())+' in Dhaka'}catch(e){}};tickClock();setInterval(tickClock,30000);
 
 /* ---------- intro: misted glass over the portrait, wiped clear in a spiral ---------- */
-const start=()=>{document.body.classList.add('go');document.documentElement.classList.remove('lock');sizeAuto();placeToggle(true);onScroll();requestAnimationFrame(drawIce)};
+const start=()=>{toTop();document.body.classList.add('go');document.documentElement.classList.remove('lock');sizeAuto();placeToggle(true);onScroll();requestAnimationFrame(drawIce)};
 const fogEl=$('fog');
 const runFog=()=>{
   const cv=$('fogc'),g=cv.getContext('2d'),img=$('nikimg'),path=$('spiral'),tip=$('tip'),pct=$('pct');
@@ -815,7 +815,8 @@ const runFog=()=>{
   requestAnimationFrame(frame);
   setTimeout(()=>{if(!endAt){ready=true;shown=1}},6000); // never hold the page hostage
 };
-history.scrollRestoration='manual';scrollTo(0,0);
+const toTop=()=>{if(location.hash)return;const h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo({top:0,left:0,behavior:'instant'});h.style.scrollBehavior=b};
+toTop();addEventListener('load',toTop);addEventListener('pageshow',e=>{if(e.persisted)toTop()});
 if(RM){fogEl.remove();start()}
 else{
   document.documentElement.classList.add('lock');
