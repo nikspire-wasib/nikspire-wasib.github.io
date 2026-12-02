@@ -70,6 +70,22 @@ h2{font-size:clamp(34px,5vw,68px)}
 .nav.light .pill{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line)}
 .nav.light .pill a{color:var(--basalt)}
 @media(max-width:940px){.pill{display:none}}
+.mbtn{display:none;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:15px;background:rgba(255,255,255,.1);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);cursor:pointer}
+.mbtn i{display:grid;gap:4px}.mbtn i b{display:block;width:16px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease)}
+.nav.light .mbtn{background:rgba(11,16,19,.06);color:var(--basalt);box-shadow:inset 0 0 0 1px var(--line)}
+.nav .end{display:flex;gap:8px;align-items:center}
+@media(max-width:940px){.mbtn{display:inline-flex}.nav .end .cta{padding:10px 16px}}
+.menu{position:fixed;inset:0;z-index:45;background:var(--basalt);color:var(--bone);display:flex;flex-direction:column;justify-content:flex-end;padding:100px var(--pad) 40px;clip-path:circle(0% at calc(100% - 60px) 40px);transition:clip-path .7s var(--ease);pointer-events:none}
+.menu.on{clip-path:circle(150% at calc(100% - 60px) 40px);pointer-events:auto}
+.menu a{color:var(--bone);text-decoration:none;font-size:clamp(40px,11vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1.12;display:flex;align-items:baseline;gap:14px;opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease),color .2s}
+.menu a small{font-size:14px;font-weight:700;color:var(--d-muted);letter-spacing:0}
+.menu.on a{opacity:1;transform:none}
+.menu a:active{color:var(--glacier)}
+.menu p{margin-top:36px;color:var(--d-muted);font-size:14px;opacity:0;transition:opacity .5s .4s}
+.menu.on p{opacity:1}
+.nav.open .mbtn{background:rgba(255,255,255,.1);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.nav.open .mbtn i b:first-child{transform:translateY(3px) rotate(45deg)}.nav.open .mbtn i b:last-child{transform:translateY(-3px) rotate(-45deg)}
+.nav.open .brand .dk{opacity:1}.nav.open .brand .lt{opacity:0}.nav.open{background:transparent!important;box-shadow:none!important}
 
 /* ---------- hero ---------- */
 .hero{position:relative;z-index:1;min-height:100svh;color:var(--bone);display:flex;align-items:flex-end;padding:120px var(--pad) clamp(28px,4vw,48px);overflow:hidden}
@@ -170,12 +186,17 @@ h2{font-size:clamp(34px,5vw,68px)}
 .guard b{display:block;color:var(--basalt);font-size:16px}
 .guard svg{flex:none;width:24px;height:24px;stroke:var(--basalt);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:900px){
-  .pin{position:static;height:auto;padding:clamp(80px,10vw,120px) 0 0}
-  .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:12px;scrollbar-width:none}
-  .track::-webkit-scrollbar{display:none}
-  .au{width:min(82vw,340px);scroll-snap-align:start;min-height:380px}
+  .pin{padding:74px 0 24px;justify-content:center}
+  .ahead{margin-bottom:22px;gap:14px}
+  .ahead h2{font-size:clamp(28px,8vw,40px)}
+  .ahead .idx{margin-bottom:12px}
+  .meter{min-width:0;width:100%}
+  .track{gap:12px}
+  .au{width:min(80vw,330px);min-height:0;padding:22px;gap:10px}
+  .au .n{font-size:36px}.au h3{font-size:20px}
   .guard{grid-template-columns:1fr}
 }
+@media(max-width:900px) and (max-height:700px){.au p:not(.pain){display:none}}
 .rm .pin{position:static;height:auto}.rm .track{overflow-x:auto;transform:none!important}
 
 /* ---------- services + the spotlight toggle ---------- */
@@ -234,6 +255,14 @@ h2{font-size:clamp(34px,5vw,68px)}
 @media(max-width:900px){.work button.hd{grid-template-columns:36px minmax(0,1fr) 44px}.work .kp{display:none}.cs{grid-template-columns:1fr}.hf{grid-column:1}.peek{display:none}}
 @media(max-width:520px){.shots.two{grid-template-columns:1fr}}
 @media(hover:none){.peek{display:none}}
+.work .th{display:none}
+@media(hover:none),(max-width:900px){.work .th{display:block;width:100%;height:150px;object-fit:cover;object-position:0 0;border-radius:12px;margin-top:14px;border:1px solid var(--line);background:#fff}.work .open .th{display:none}}
+.btn:active{transform:scale(.96)}
+.au:active{transform:scale(.98)}
+.work button.hd:active .nm{opacity:.6}
+.tog button:active{transform:scale(.96)}
+summary:active{opacity:.6}
+.photo img{will-change:transform}
 
 /* ---------- process ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative;padding-top:40px}
@@ -322,8 +351,12 @@ footer a:hover{color:var(--bone)}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Nikspire home"><img class="dk" src="assets/nikspire-wordmark-bone.png" alt="nikspire" width="89" height="30"><img class="lt" src="assets/nikspire-wordmark.png" alt="" width="102" height="30"></a>
   <nav class="pill" aria-label="Main"><a href="#automations">Automations</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a></nav>
-  <a class="btn cta" href="https://calendly.com/nikspire/growth-strategy-call" target="_blank" rel="noopener">Book a call</a>
+  <div class="end"><a class="btn cta" href="https://calendly.com/nikspire/growth-strategy-call" target="_blank" rel="noopener">Book a call</a><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b></i>Menu</button></div>
 </header>
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <a href="#automations"><small>03</small>Automations</a><a href="#services"><small>04</small>Services</a><a href="#work"><small>05</small>Work</a><a href="#process"><small>06</small>Process</a><a href="#about"><small>07</small>About</a><a href="#contact"><small>09</small>Contact</a>
+  <p>Dhaka, Bangladesh · working with US, UK, EU and Australian brands</p>
+</nav>
 
 <main id="main">
 <section class="hero" id="top">
@@ -405,7 +438,7 @@ footer a:hover{color:var(--bone)}
     <h2 style="margin-bottom:clamp(36px,4vw,56px)">Real brands. Real numbers. Real screenshots.</h2>
 
     <div class="row" data-peek="assets/img/d1-018.jpg">
-      <button class="hd" type="button" aria-expanded="false"><span class="no">01</span><span class="nm">Purple Care<small>Brand Manager · Showstopper and My Aura · 2024 to 2025</small></span><span class="kp"><b>55%</b>e-commerce revenue growth</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button>
+      <button class="hd" type="button" aria-expanded="false"><span class="no">01</span><span class="nm">Purple Care<small>Brand Manager · Showstopper and My Aura · 2024 to 2025</small><img class="th" src="assets/img/d1-018.jpg" alt="" loading="lazy"></span><span class="kp"><b>55%</b>e-commerce revenue growth</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button>
       <div class="bd"><div><div class="cs">
         <div class="hf">
           <div><b>The hook</b><p>The online store had to become a dependable sales channel, not just a catalogue.</p></div>
@@ -421,7 +454,7 @@ footer a:hover{color:var(--bone)}
     </div>
 
     <div class="row" data-peek="assets/img/metaads.png">
-      <button class="hd" type="button" aria-expanded="false"><span class="no">02</span><span class="nm">Maison Valen &amp; Parakiss<small>Meta ads for fragrance and fashion brands · ongoing</small></span><span class="kp"><b>$0.14</b>per buyer conversation</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button>
+      <button class="hd" type="button" aria-expanded="false"><span class="no">02</span><span class="nm">Maison Valen &amp; Parakiss<small>Meta ads for fragrance and fashion brands · ongoing</small><img class="th" src="assets/img/metaads.png" alt="" loading="lazy"></span><span class="kp"><b>$0.14</b>per buyer conversation</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button>
       <div class="bd"><div><div class="cs">
         <div class="hf">
           <div><b>The hook</b><p>Selling perfume people can't smell, and fashion in a feed where every brand posts new arrivals.</p></div>
@@ -434,7 +467,7 @@ footer a:hover{color:var(--bone)}
     </div>
 
     <div class="row" data-peek="assets/img/d2-010.jpg">
-      <button class="hd" type="button" aria-expanded="false"><span class="no">03</span><span class="nm">Apollo Age<small>CRM and lead automation · Dubai · GoHighLevel, n8n, Zapier</small></span><span class="kp"><b>60 sec</b>to the first AI follow-up</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button>
+      <button class="hd" type="button" aria-expanded="false"><span class="no">03</span><span class="nm">Apollo Age<small>CRM and lead automation · Dubai · GoHighLevel, n8n, Zapier</small><img class="th" src="assets/img/d2-010.jpg" alt="" loading="lazy"></span><span class="kp"><b>60 sec</b>to the first AI follow-up</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button>
       <div class="bd"><div><div class="cs">
         <div class="hf">
           <div><b>The hook</b><p>Leads were paid for, then left waiting.</p></div>
@@ -597,8 +630,14 @@ buildTiles();
 
 /* ---------- scroll: tiles, nav, words, pinned track, process line ---------- */
 const nav=$('nav'),state=$('state'),words=[...$('words').children],pin=$('pin'),track=$('track'),auto=$('automations'),steps=$('steps');
-let lastQ=-1;
-const pinOn=()=>!RM&&innerWidth>900;
+let lastQ=-1;const heroImg=$('nikimg'),heroIn=document.querySelector('.hero .in');
+const menu=$('menu'),mbtn=$('mbtn');
+const setMenu=o=>{menu.hidden=false;requestAnimationFrame(()=>{menu.classList.toggle('on',o);nav.classList.toggle('open',o);mbtn.setAttribute('aria-expanded',o);mbtn.lastChild.textContent=o?'Close':'Menu';document.documentElement.style.overflow=o?'hidden':''});
+  [...menu.querySelectorAll('a')].forEach((a,i)=>a.style.transitionDelay=o?(0.12+i*0.05)+'s':'0s');if(!o)setTimeout(()=>{if(!menu.classList.contains('on'))menu.hidden=true},700)};
+mbtn.addEventListener('click',()=>setMenu(!menu.classList.contains('on')));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))setMenu(false)});
+const pinOn=()=>!RM;
 const sizeAuto=()=>{if(pinOn()){const extra=track.scrollWidth-innerWidth;auto.style.height=(innerHeight+Math.max(0,extra))+'px'}else auto.style.height=''};
 const onScroll=()=>{
   const vh=innerHeight;
@@ -606,6 +645,7 @@ const onScroll=()=>{
   const q=clamp(1-top/vh);
   if(Math.abs(q-lastQ)>0.001){const n=tiles.length;tiles.forEach((el,i)=>{const s=0.15+(0.55*rank[i])/Math.max(1,n-1);el.style.opacity=clamp((q-s)/0.15)});lastQ=q}
   const fin=document.getElementById('contact').getBoundingClientRect();
+  if(!RM&&scrollY<vh*1.2){const y=scrollY;heroImg.style.transform=`translate3d(0,${(y*0.28).toFixed(1)}px,0) scale(${(1+y*0.00018).toFixed(4)})`;heroIn.style.transform=`translate3d(0,${(-y*0.12).toFixed(1)}px,0)`;heroIn.style.opacity=String(clamp(1-y/(vh*0.85)))}
   nav.classList.toggle('light',top<=vh*0.1&&fin.top>70);nav.classList.toggle('sc',scrollY>30);
   // words light up as the statement passes the middle of the screen
   const r=$('words').getBoundingClientRect(),wp=clamp((vh*0.82-r.top)/(r.height+vh*0.3));
