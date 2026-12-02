@@ -163,14 +163,17 @@ h2{font-size:clamp(34px,5vw,68px)}
 /* ---------- automations: a horizontal run, pinned while you scroll ---------- */
 .auto{position:relative;z-index:1}
 .pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:90px 0 40px}
+.guard{margin-top:clamp(24px,4vw,48px)}
 .ahead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:0 var(--pad);max-width:calc(var(--max) + 2*var(--pad));margin:0 auto 36px;width:100%}
 .ahead h2{max-width:16ch;font-size:clamp(30px,4vw,56px)}
 .meter{display:grid;gap:10px;min-width:180px;font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .meter .bar{height:2px;background:var(--line);position:relative;overflow:hidden}
 .meter .bar i{position:absolute;inset:0;background:var(--basalt);transform-origin:0 50%;transform:scaleX(0)}
 .track{display:flex;gap:18px;padding:0 var(--pad);will-change:transform}
-.au{flex:none;width:360px;min-height:400px;background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--ease),border-color .35s}
+.au{flex:none;width:360px;height:var(--ch,400px);overflow:hidden;background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--ease),border-color .35s}
 .au:hover{transform:translateY(-6px);border-color:var(--basalt)}
+.tight .au p:not(.pain){display:none}.tight .au{gap:10px;padding:22px}.tight .au .n{font-size:34px}
+.ahead h2{font-size:clamp(28px,min(4vw,6.2svh),56px)}
 .au .top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:var(--muted)}
 .au .n{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--basalt);line-height:1}
 .au h3{font-size:22px;letter-spacing:-.02em;line-height:1.2}
@@ -219,6 +222,39 @@ h2{font-size:clamp(34px,5vw,68px)}
 .note{margin-top:22px;font-size:14px;color:var(--muted)}
 @media(max-width:900px){.sv{grid-template-columns:40px minmax(0,1fr);gap:8px 16px}.sv ul,.sv .pr{grid-column:2}.sv .pr{text-align:left}}
 
+.more{margin-top:clamp(72px,8vw,120px)}
+.more .mh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,3vw,44px)}
+.more h3.t{font-size:clamp(30px,4vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.05;max-width:15ch}
+.more .mh p{color:var(--muted);max-width:44ch}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mc{position:relative;background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease)}
+.mc:hover{transform:translateY(-6px);border-color:var(--basalt);box-shadow:0 24px 50px -28px rgba(11,16,19,.35)}
+.mc:active{transform:scale(.98)}
+.mc .art{height:120px;margin:-6px -6px 6px;border-radius:16px;background:var(--bone);display:grid;place-items:center;overflow:hidden}
+.mc .art svg{width:100%;height:100%;max-width:240px;transition:transform .6s var(--ease)}
+.mc:hover .art svg{transform:scale(1.06) rotate(-1deg)}
+.mc h4{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.mc p{color:var(--muted);font-size:15px}
+.mc ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:14px}
+.mc li::before{content:"— ";color:var(--muted)}
+.mc .ft{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mc .ft b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.mc .ft span{font-size:13px;color:var(--muted)}
+.mc.hero2{grid-column:span 2;background:var(--basalt);color:var(--bone);border-color:var(--basalt);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:32px}
+.mc.hero2 .art{height:100%;min-height:230px;margin:0;background:#151C20}
+.mc.hero2 h4{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.035em;line-height:1.08}
+.mc.hero2 p,.mc.hero2 .ft span{color:var(--d-muted)}
+.mc.hero2 .ft{border-top-color:var(--d-line)}
+.mc.hero2 .ft b{font-size:clamp(30px,3vw,42px);letter-spacing:-.04em;color:var(--glacier)}
+.badge{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(24,170,205,.16);color:#5CC6E0;font-size:13px;font-weight:700}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--glacier);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.mc.custom{background:transparent;border:1.5px dashed var(--basalt)}
+.mc .go2{align-self:flex-start;margin-top:4px}
+.ghost.dk{color:var(--basalt)}
+@media(max-width:1000px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}.mc.hero2{grid-column:auto;grid-template-columns:1fr;padding:24px}.mc.hero2 .art{min-height:170px}}
+.rm .badge i{animation:none}
 /* ---------- work index ---------- */
 .work .row{border-top:1px solid var(--line)}
 .work .row:first-of-type{border-top-color:var(--basalt)}
@@ -429,6 +465,10 @@ footer a:hover{color:var(--bone)}
     </div>
     <div class="svs" id="svs"></div>
     <p class="note">Starting prices. Your final quote depends on scope, and comes after a free call.</p>
+    <div class="more" id="studio">
+      <div class="mh rv"><h3 class="t">Build, research, grow. More from the studio.</h3><p>Beyond automation: the site that sells, the research that tells you where to aim, and the content that keeps you visible.</p></div>
+      <div class="mgrid" id="mgrid"></div>
+    </div>
   </div>
 </section>
 
@@ -604,6 +644,34 @@ const drawSV=r=>{const el=$('svs');el.innerHTML=SV.map((s,i)=>{const p=r==='bd'?
 /* hyphenated words never break across lines */
 const keepWhole=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\w-\w/.test(n.nodeValue)&&!n.parentElement.closest('script,style,.nw,#h1,#words')?1:2});const list=[];while(w.nextNode())list.push(w.currentNode);
   list.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\S*\w-\w\S*)/).forEach((part,i)=>{if(!part)return;if(i%2){const sp=document.createElement('span');sp.className='nw';sp.textContent=part;f.appendChild(sp)}else f.appendChild(document.createTextNode(part))});n.replaceWith(f)})};
+
+/* ---------- more from the studio: illustrated services ---------- */
+const B='#0B1013',G='#18AACD',BN='#EBF3F6',W='#FFFFFF',M='#A7B6BC';
+const ART={
+ web:`<svg viewBox="0 0 240 200" aria-hidden="true"><rect x="22" y="26" width="196" height="148" rx="14" fill="#1E272C" stroke="#2E3A40"/><circle cx="40" cy="42" r="4" fill="${G}"/><circle cx="53" cy="42" r="4" fill="${M}"/><circle cx="66" cy="42" r="4" fill="${M}"/><rect x="38" y="62" width="96" height="12" rx="6" fill="${BN}"/><rect x="38" y="82" width="70" height="8" rx="4" fill="${M}" opacity=".6"/><rect x="38" y="100" width="54" height="18" rx="9" fill="${G}"/><rect x="146" y="60" width="56" height="62" rx="10" fill="#2E3A40"/><path d="M152 110l14-18 10 12 8-8 12 14z" fill="${M}" opacity=".7"/><circle cx="188" cy="74" r="6" fill="${G}" opacity=".8"/><rect x="38" y="134" width="52" height="26" rx="6" fill="#2E3A40"/><rect x="96" y="134" width="52" height="26" rx="6" fill="#2E3A40"/><rect x="154" y="134" width="48" height="26" rx="6" fill="#2E3A40"/><g transform="translate(170 150)"><circle r="22" fill="${G}"/><path d="M-8 0l5 6 11-13" stroke="${B}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
+ market:`<svg viewBox="0 0 240 120" aria-hidden="true"><rect x="40" y="18" width="130" height="86" rx="10" fill="${W}" stroke="${B}" stroke-width="2"/><path d="M56 88V70M76 88V58M96 88V64M116 88V44M136 88V36M156 88V50" stroke="${B}" stroke-width="9" stroke-linecap="round"/><path d="M136 36v52" stroke="${G}" stroke-width="9" stroke-linecap="round"/><circle cx="176" cy="70" r="24" fill="${BN}" stroke="${B}" stroke-width="3"/><path d="M193 87l18 18" stroke="${B}" stroke-width="6" stroke-linecap="round"/><path d="M166 72l7-8 6 6 8-10" stroke="${G}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ rivals:`<svg viewBox="0 0 240 120" aria-hidden="true"><circle cx="120" cy="62" r="46" fill="none" stroke="${B}" stroke-width="2" opacity=".25"/><circle cx="120" cy="62" r="30" fill="none" stroke="${B}" stroke-width="2" opacity=".35"/><circle cx="120" cy="62" r="14" fill="none" stroke="${B}" stroke-width="2" opacity=".5"/><path d="M120 62L158 34" stroke="${G}" stroke-width="3" stroke-linecap="round"/><path d="M120 62l38-28a46 46 0 0 1 8 22z" fill="${G}" opacity=".18"/><circle cx="148" cy="44" r="7" fill="${G}"/><circle cx="92" cy="40" r="6" fill="${B}"/><circle cx="96" cy="88" r="6" fill="${B}"/><circle cx="150" cy="86" r="6" fill="${B}"/><rect x="24" y="22" width="44" height="16" rx="8" fill="${W}" stroke="${B}" stroke-width="2"/><rect x="176" y="86" width="44" height="16" rx="8" fill="${W}" stroke="${B}" stroke-width="2"/></svg>`,
+ map:`<svg viewBox="0 0 240 120" aria-hidden="true"><path d="M30 26l56-12 68 14 56-12v86l-56 12-68-14-56 12z" fill="${W}" stroke="${B}" stroke-width="2" stroke-linejoin="round"/><path d="M86 14v86M154 28v86" stroke="${B}" stroke-width="2" opacity=".2"/><path d="M48 84C70 84 70 52 98 56s34 26 58 10 26-30 40-26" stroke="${G}" stroke-width="3" fill="none" stroke-dasharray="6 6" stroke-linecap="round"/><g transform="translate(48 84)"><circle r="7" fill="${B}"/></g><g transform="translate(118 70)"><circle r="7" fill="${B}"/></g><g transform="translate(196 36)"><path d="M0 8c-8-9-12-14-12-20a12 12 0 0 1 24 0c0 6-4 11-12 20z" fill="${G}"/><circle cy="-12" r="4" fill="${W}"/></g></svg>`,
+ social:`<svg viewBox="0 0 240 120" aria-hidden="true"><rect x="86" y="8" width="68" height="108" rx="14" fill="${B}"/><rect x="92" y="18" width="56" height="40" rx="6" fill="#2E3A40"/><path d="M98 52l14-14 10 10 6-6 14 10" stroke="${M}" stroke-width="3" fill="none"/><rect x="92" y="64" width="40" height="6" rx="3" fill="${BN}"/><rect x="92" y="76" width="30" height="6" rx="3" fill="${M}"/><g transform="translate(60 44)"><circle r="20" fill="${W}" stroke="${B}" stroke-width="2"/><path d="M0 8c-9-6-12-10-12-14a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-3 8-12 14z" fill="${G}"/></g><g transform="translate(184 76)"><rect x="-26" y="-16" width="52" height="32" rx="16" fill="${G}"/><path d="M-12 0h24M0 -9v18" stroke="${B}" stroke-width="3" stroke-linecap="round"/></g><circle cx="182" cy="30" r="10" fill="${W}" stroke="${B}" stroke-width="2"/><path d="M178 30h8" stroke="${B}" stroke-width="2"/></svg>`,
+ bot:`<svg viewBox="0 0 240 120" aria-hidden="true"><rect x="24" y="20" width="110" height="34" rx="17" fill="${W}" stroke="${B}" stroke-width="2"/><rect x="38" y="33" width="64" height="8" rx="4" fill="${M}"/><rect x="96" y="64" width="120" height="40" rx="20" fill="${B}"/><rect x="112" y="78" width="72" height="8" rx="4" fill="${BN}"/><g transform="translate(64 86)"><rect x="-22" y="-16" width="44" height="34" rx="12" fill="${G}"/><circle cx="-8" cy="0" r="4" fill="${B}"/><circle cx="8" cy="0" r="4" fill="${B}"/><path d="M-6 10h12" stroke="${B}" stroke-width="3" stroke-linecap="round"/><path d="M0 -16v-8" stroke="${B}" stroke-width="3"/><circle cy="-26" r="4" fill="${B}"/></g><g transform="translate(196 34)"><circle r="16" fill="${BN}" stroke="${B}" stroke-width="2"/><path d="M-6 0l4 5 9-10" stroke="${G}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
+ custom:`<svg viewBox="0 0 240 120" aria-hidden="true"><path d="M70 30h30a10 10 0 1 1 20 0h30v30a10 10 0 1 0 0 20v30h-30a10 10 0 1 1-20 0H70V80a10 10 0 1 0 0-20z" fill="${W}" stroke="${B}" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 30h30v30a10 10 0 1 1 0 20v30h-30V80a10 10 0 1 0 0-20z" fill="${G}" stroke="${B}" stroke-width="2.5" stroke-linejoin="round" transform="translate(6 -6) rotate(6 165 70)"/><path d="M40 92l8-8M44 88l-8-8" stroke="${B}" stroke-width="2.5" stroke-linecap="round"/><circle cx="208" cy="100" r="5" fill="${G}"/><circle cx="34" cy="34" r="4" fill="${B}"/></svg>`
+};
+const MORE=[
+ {k:'web',big:1,badge:'Delivered in 2 days',t:'Your website, live in 2\u00a0days',d:'A fast, mobile-first site that explains what you sell and gets people to buy or book. Built on your brand, ready to grow with you.',l:['Landing page or small business site','Copy, layout and booking or contact set up','Hosting help and a launch checklist'],p:['From $56','one-off, 2-day delivery'],pb:['Ask for BDT price','2-day delivery']},
+ {k:'market',t:'Market and product research',d:'Know your market before you spend on it: demand, pricing, buyer needs and where your product fits.',l:['Industry and product scan','Buyer and pricing insights','Clear go / no-go notes'],p:['Quoted per brand','depends on scope']},
+ {k:'rivals',t:'Competitor analysis',d:'What your competitors sell, say and spend on, and the gaps you can win.',l:['Offers, pricing and positioning','Ads and content they run','Gaps and quick wins for you'],p:['Quoted per brand','depends on scope']},
+ {k:'map',t:'Content and strategy map',d:'A content plan built from the market and competitor research, so every post has a job.',l:['Content pillars and angles','Channel plan and calendar','Hooks matched to your buyers'],p:['Quoted per brand','depends on scope']},
+ {k:'social',t:'Social media management',d:'Consistent posting, community replies and monthly reporting, run to your content map.',l:['Planning and posting','Replies and community care','Monthly performance report'],p:['Quoted per brand','monthly']},
+ {k:'bot',t:'AI reception agent',d:'Answers enquiries on your site, Messenger or WhatsApp, books calls, and hands anything tricky to your team.',l:['Answers from your approved FAQ','Books calls and takes details','Human handover for the rest'],p:['Quoted per brand','per build + care plan']},
+ {k:'custom',cls:'custom',t:'Something else in mind?',d:'Every brand is different. Tell me the problem and I will shape a service around it.',l:['Scoped to your exact need','Fixed quote before work starts'],p:['Custom quote','after a free call'],cta:1}
+];
+const drawMore=r=>{const el=$('mgrid');el.innerHTML=MORE.map(m=>{const pr=r==='bd'&&m.pb?m.pb:m.p;
+  const ft=`<div class="ft"><b>${esc(pr[0])}</b><span>${esc(pr[1])}</span></div>`;
+  const cta=m.cta?`<a class="btn ghost dk go2" href="https://calendly.com/nikspire/growth-strategy-call" target="_blank" rel="noopener">Tell me what you need</a>`:'';
+  const ul=`<ul>${m.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(m.big)return `<article class="mc hero2 rv"><div class="art">${ART[m.k]}</div><div style="display:flex;flex-direction:column;gap:14px"><span class="badge"><i></i>${esc(m.badge)}</span><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p>${ul}${ft}<a class="btn cta go2" href="https://calendly.com/nikspire/growth-strategy-call" target="_blank" rel="noopener">Start my website</a></div></article>`;
+  return `<article class="mc ${m.cls||''} rv"><div class="art">${ART[m.k]}</div><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p>${ul}${cta}${ft}</article>`}).join('');
+  keepWhole(el);el.querySelectorAll('.rv').forEach(x=>x.classList.add('seen'))};
 /* hero headline: one span per character, words kept whole */
 {
   const h=$('h1');let k=0;
@@ -638,7 +706,10 @@ mbtn.addEventListener('click',()=>setMenu(!menu.classList.contains('on')));
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))setMenu(false)});
 const pinOn=()=>!RM;
-const sizeAuto=()=>{if(pinOn()){const extra=track.scrollWidth-innerWidth;auto.style.height=(innerHeight+Math.max(0,extra))+'px'}else auto.style.height=''};
+const fitCards=()=>{const pad=innerWidth>900?40:24,hd=document.querySelector('.ahead').getBoundingClientRect().height+(innerWidth>900?90:74);
+  const room=innerHeight-hd-pad-(innerWidth>900?36:22);const ch=Math.max(250,Math.min(innerWidth>900?430:400,room));
+  track.style.setProperty('--ch',ch+'px');pin.classList.toggle('tight',ch<380)};
+const sizeAuto=()=>{fitCards();if(pinOn()){const extra=track.scrollWidth-innerWidth;auto.style.height=(innerHeight+Math.max(0,extra))+'px'}else auto.style.height=''};
 const onScroll=()=>{
   const vh=innerHeight;
   const top=state.getBoundingClientRect().top;
@@ -676,9 +747,9 @@ const paintT=()=>{tlt.style.left=Lp.x+'px';tlt.style.width=(Rp.x-Lp.x)+'px'};
 let lt=0;const stepT=now=>{const dt=Math.min(0.04,lt?(now-lt)/1000:1/60);lt=now;const lead=tgt[0]>Lp.x?Rp:Lp;
   [[Lp,tgt[0]],[Rp,tgt[1]]].forEach(([s,t])=>{const k=s===lead?260:150,c=2*Math.sqrt(k);s.v+=(k*(t-s.x)-c*s.v)*dt;s.x+=s.v*dt});paintT();
   if(Math.abs(Lp.x-tgt[0])+Math.abs(Rp.x-tgt[1])+Math.abs(Lp.v)+Math.abs(Rp.v)>0.3)spr=requestAnimationFrame(stepT);else{spr=0;lt=0;Lp.x=tgt[0];Rp.x=tgt[1];paintT()}};
-const setRegion=r=>{region=r;tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.r2===r));drawSV(r);try{localStorage.setItem('nk-region',r)}catch(e){};placeToggle(false)};
+const setRegion=r=>{region=r;tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.r2===r));drawSV(r);drawMore(r);try{localStorage.setItem('nk-region',r)}catch(e){};placeToggle(false)};
 tbs.forEach(b=>b.addEventListener('click',()=>setRegion(b.dataset.r2)));
-keepWhole(document.body);drawSV(region);tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.r2===region));
+keepWhole(document.body);drawSV(region);drawMore(region);tbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.r2===region));
 
 /* ---------- work index: open a case, and a screenshot follows the pointer ---------- */
 const peek=$('peek'),peekImg=$('peekimg');let px=0,py=0,tx=0,ty=0,pk=0;
