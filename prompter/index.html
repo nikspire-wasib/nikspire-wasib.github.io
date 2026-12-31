@@ -18,20 +18,22 @@ button{font:600 16px/1 inherit;font-family:inherit;color:#fff;background:#262b30
 .r{display:flex;gap:8px;flex-wrap:wrap}.r button{flex:1;padding:0 6px;white-space:nowrap}#rec{background:#e5372f;min-height:54px;font-size:18px}
 #msg{font-size:13px;color:#aab2b9;min-height:18px}#count{position:absolute;inset:0;display:grid;place-items:center;font:800 150px/1 inherit;background:#0009}
 .on #tools,.on #pars{opacity:.25;pointer-events:none}
-#turn{display:none}@media(orientation:portrait){#turn{display:block;position:absolute;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom));background:#7FE0B8;color:#06281c;padding:14px;border-radius:12px;font-weight:600;text-align:center;z-index:3}}
+@media(orientation:portrait){#words,#cam.left #words,#cam.right #words{left:6px;right:6px;width:auto;top:env(safe-area-inset-top);bottom:auto;height:42%}
+#roll{text-align:center;text-wrap:balance}#words:after{background:linear-gradient(#0000 60%,#000d)}
+#side,#cam.left #side,#cam.right #side{left:12px;right:12px;width:auto;top:calc(43% + env(safe-area-inset-top));bottom:calc(12px + env(safe-area-inset-bottom))}#view i,#flip{display:none}}
 </style></head><body>
 <section id=edit><h1>Script এখানে paste করো</h1><p>প্রতি paragraph-এর মাঝে একটা খালি লাইন রাখো। প্রতিটা আলাদা ক্লিপ হবে। লেখা শুধু তোমার ফোনেই থাকে।</p><textarea id=txt spellcheck=false></textarea><p id=err></p><button class=go id=open>ক্যামেরা চালু করো</button></section>
 <section id=cam class=left hidden><div id=words><div id=roll></div></div><div id=side><div id=view><video id=vid autoplay muted playsinline></video><i>কার্ডের<br>জায়গা</i></div><div id=msg></div>
 <div class=r id=pars><button id=prev>আগেরটা</button><button id=next>পরেরটা</button><button id=back>Script</button></div>
 <div class=r id=tools><button id=slow>ধীরে</button><button id=fast>দ্রুত</button><button id=small>A-</button><button id=big>A+</button><button id=flip>পাশ বদলাও</button></div>
-<div class=r><button id=rec>রেকর্ড</button><button class=go id=save hidden>সেভ করো</button></div></div><div id=count hidden></div><div id=turn>ফোনটা আড়াআড়ি করো</div></section>
+<div class=r><button id=rec>রেকর্ড</button><button class=go id=save hidden>সেভ করো</button></div></div><div id=count hidden></div></section>
 <script>{
 const $=i=>document.getElementById(i),mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('p-'+k);localStorage.setItem('p-'+k,v)}catch(e){return null}};
 let P=[],i=0,wpm=+mem('wpm')||135,size=+mem('size')||44,stream,rec,chunks=[],raf,file,takes={},t0,busy=0,done=0;
 $('txt').value=mem('txt')||'';$('cam').className=mem('side')||'left';$('txt').oninput=()=>mem('txt',$('txt').value);
 const say=t=>$('msg').textContent=t;
 function info(){const s=stream&&stream.getVideoTracks()[0].getSettings();say(`${i+1}/${P.length}, গতি ${wpm}${s&&s.width?`, ভিডিও ${Math.max(s.width,s.height)}x${Math.min(s.width,s.height)}`:''}`)}
-function place(q){const h=$('words').clientHeight,line=size*1.22,full=Math.max(0,$('roll').offsetHeight-line);$('roll').style.transform=`translateY(${h/2-line/2-full*Math.min(1,q)}px)`}
+function place(q){const h=$('words').clientHeight,line=size*1.22,full=Math.max(0,$('roll').offsetHeight-line);$('roll').style.transform=`translateY(${(innerHeight>innerWidth?line*.6:h/2-line/2)-full*Math.min(1,q)}px)`}
 function show(){$('roll').textContent=P[i];$('roll').style.fontSize=size+'px';place(0);info()}
 async function wake(){try{await navigator.wakeLock.request('screen')}catch(e){}}
 $('open').onclick=async()=>{P=$('txt').value.split(/\n\s*\n/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);$('err').textContent='';
